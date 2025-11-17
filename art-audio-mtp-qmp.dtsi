@@ -41,21 +41,10 @@
 	qcom,usbcss-hs-lin-k-gnd = <13>;
 };
 
-&swr1 {
-	qcom,swr-num-dev = <1>;
-};
-
-&swr2 {
-	qcom,swr-num-dev = <5>;
-};
-
 &swr3 {
 	qcom,swr-num-dev = <1>;
 };
 
-&swr_haptics {
-	status = "okay";
-};
 
 &swr2 {
 	qmp01: qmp@04170232 {
@@ -73,11 +62,6 @@
 				<OFFSET1_VAL1 LANE0>, <OFFSET1_VAL2 LANE0>,
 				<OFFSET1_VAL1 LANE0>, <OFFSET1_VAL2 LANE0>,
 				<OFFSET1_VAL1 LANE0>, <OFFSET1_VAL2 LANE0>;
-		reg-values = <0x401805B0 0x5
-				  0x401805B1 0x5
-				  0x401805B2 0x5
-				  0x401805B3 0x5
-				  0x401805B8 0x5>;
 	};
 
 	qmp02: qmp@04170236 {
@@ -91,11 +75,6 @@
 				<OFFSET1_VAL2 LANE0>, <OFFSET1_VAL1 LANE0>,
 				<OFFSET1_VAL2 LANE0>, <OFFSET1_VAL1 LANE0>,
 				<OFFSET1_VAL2 LANE0>, <OFFSET1_VAL1 LANE0>;
-		reg-values = <0x401805B0 0x5
-				  0x401805B1 0x5
-				  0x401805B2 0x5
-				  0x401805B3 0x5
-				  0x401805B8 0x5>;
 	};
 
 	qmp03: qmp@04170230 {
@@ -109,11 +88,6 @@
 				<OFFSET1_VAL3 LANE0>, <OFFSET1_VAL2 LANE0>,
 				<OFFSET1_VAL3 LANE0>, <OFFSET1_VAL2 LANE0>,
 				<OFFSET1_VAL3 LANE0>, <OFFSET1_VAL2 LANE0>;
-		reg-values = <0x401805B0 0x5
-				  0x401805B1 0x5
-				  0x401805B2 0x5
-				  0x401805B3 0x5
-				  0x401805B8 0x5>;
 	};
 
 	qmp04: qmp@04170239 {
@@ -127,11 +101,6 @@
 				<OFFSET1_VAL1 LANE0>, <OFFSET1_VAL2 LANE0>,
 				<OFFSET1_VAL1 LANE0>, <OFFSET1_VAL2 LANE0>,
 				<OFFSET1_VAL1 LANE0>, <OFFSET1_VAL2 LANE0>;
-		reg-values = <0x401805B0 0x5
-				  0x401805B1 0x5
-				  0x401805B2 0x5
-				  0x401805B3 0x5
-				  0x401805B8 0x5>;
 	};
 };
 
@@ -141,14 +110,13 @@
 	qcom,msm-mi2s-master = <1>, <1>, <1>, <1>, <1>, <1>, <1>;
 	qcom,mi2s-tdm-is-hw-vote-needed = <1>, <1>, <1>, <1>, <1>, <1>, <1>;
 	qcom,wcn-bt = <0>;
+	qcom,wcn-bt-ext = <0>;
 	qcom,ext-disp-audio-rx = <0>;
 	asoc-codec  = <&stub_codec>, <&lpass_cdc>,
-			<&wcd939x_codec>, <&swr_haptics>,
-			<&qmp01>, <&qmp02>,
+			<&wcd939x_codec>, <&qmp01>, <&qmp02>,
 			<&qmp03>, <&qmp04>, <&wsa885x_i2c>;
 	asoc-codec-names = "msm-stub-codec.1", "lpass-cdc",
-		"wcd939x_codec", "swr-haptics",
-		"qmp-dmic.01", "qmp-dmic.02",
+		"wcd939x_codec", "qmp-dmic.01", "qmp-dmic.02",
 		"qmp-dmic.03", "qmp-dmic.04", "wsa885x_i2c";
 	qcom,qmp-mic = <1>;
 	qcom,tdm-max-slots = <8>;
@@ -188,7 +156,7 @@
 		"IN1_HPHL", "HPHL_OUT",
 		"IN2_HPHR", "HPHR_OUT",
 		"IN3_EAR", "AUX_OUT",
-		"HAP_IN", "WSA2_HAPT OUT",
+		"HAP_IN", "PCM_OUT",
 		"RX_TX DEC0_INP", "TX DEC0 MUX",
 		"RX_TX DEC1_INP", "TX DEC1 MUX",
 		"RX_TX DEC2_INP", "TX DEC2 MUX",
