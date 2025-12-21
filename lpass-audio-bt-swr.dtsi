@@ -39,4 +39,5 @@
 		<5 BT_AUDIO_TX1 0x3>, <6 BT_AUDIO_TX2 0x3>,
 		<7 BT_AUDIO_TX3 0x3>, <8 FM_AUDIO_TX1 0x3>;
 	qcom,swr-num-dev = <1>;
+	qcom,swr-port-wordlength = <0xf>, <0xf>, <0xf>, <0xf>, <0xf>, <0xf>, <0xf>;
 };
