@@ -157,8 +157,7 @@
 			"wcd939x_codec", "wsa-codec1",
 			"wsa-codec2";
 	qcom,wsa-max-devs = <2>;
-	swr-haptics-unsupported;
-	qcom,pri_mi2s_gpios = <&cdc_pri_mi2s_gpios>;
+	qcom,pri-mi2s-gpios = <&cdc_pri_mi2s_gpios>;
 	qcom,wcd-disable-legacy-surge;
 	wcd939x-i2c-handle = <&wcd_usbss>;
 	qcom,msm-mbhc-usbc-audio-supported = <0>;
