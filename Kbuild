@@ -44,6 +44,13 @@ dtbo-y += sun-audio.dtbo \
                 tuna7-audio-mtp.dtbo
 endif
 
+ifeq ($(CONFIG_MMI_DEVICE_DTBS),y)
+
+dtbo-$(CONFIG_ARCH_ART) += art-audio.dtbo
+
+dtbo-$(CONFIG_WUKONG_DTB) += art-audio-wukong-evb.dtbo
+
+else
 ifeq ($(CONFIG_ARCH_ART), y)
 dtbo-y += art-audio.dtbo \
                 art-audio-cdp.dtbo \
@@ -72,6 +79,7 @@ dtbo-y += art-audio.dtbo \
                 pebble-audio-rcm-hamilton.dtbo \
                 pebble-audio-atp.dtbo
 endif
+endif # endof of CONFIG_MMI_DEVICE_DTBS
 
 ifeq ($(CONFIG_ARCH_X1E80100), y)
 dtbo-y += x1e80100-audio.dtbo \
