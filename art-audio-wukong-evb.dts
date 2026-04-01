@@ -7,7 +7,7 @@
 /dts-v1/;
 /plugin/;
 
-#include "art-audio-wukong-common.dtsi"
+#include "art-audio-moto-wukong-common.dtsi"
  / {
 	model = "wukong";
 	compatible = "qcom,art-mtp", "qcom,art", "qcom,artp-mtp", "qcom,artp",
