@@ -48,7 +48,8 @@ ifeq ($(CONFIG_MMI_DEVICE_DTBS),y)
 
 dtbo-$(CONFIG_ARCH_ART) += art-audio.dtbo
 
-dtbo-$(CONFIG_WUKONG_DTB) += art-audio-wukong-evb.dtbo
+dtbo-$(CONFIG_WUKONG_DTB) += art-audio-wukong-evb.dtbo \
+                             art-audio-wukong-evb-na.dtbo
 
 else
 ifeq ($(CONFIG_ARCH_ART), y)
