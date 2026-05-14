@@ -20,14 +20,6 @@
 	qcom,board-id = <(WUKONG_RADIO_NA << 8 | 0x41) 9100>;
 };
 
-&aw882xxacf_rcv {
-	hac_supported = <1>;
-};
-
-&aw882xxacf_spk {
-	hac_supported = <1>;
-};
-
 &i2c3 {
 	aw882xxacf_hac: aw882xx_smartpa@37 {
 		compatible = "awinic,aw882xx_smartpa";
@@ -37,7 +29,6 @@
 		pinctrl-0 = <&aw_hac_int_default &aw882xx_hac_reset_default>;
 		irq-gpio = <&tlmm 174 0x2008>;
 		sound-channel = <2>; /*0:pri_l 1:pri_r 2:sec_l 3:sec_r*/
-		hac_supported = <1>;
 		aw-re-min = <4000>;
 		aw-re-max= <30000>;
 		rename-flag = <1>;
