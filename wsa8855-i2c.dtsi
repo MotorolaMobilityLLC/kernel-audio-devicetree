@@ -19,6 +19,15 @@
 	};
 };
 
+&tlmm {
+	wsa885x_irq_gpio: wsa885x-irq-gpio {
+		pins = "gpio77";
+		function = "gpio";
+		bias-disable;
+		drive-strength = <2>;
+	};
+};
+
 &i2c3 {
 	clock-frequency = <400000>;
 	status = "okay";
@@ -26,7 +35,7 @@
 		compatible = "qcom,wsa885x-i2c";
 		reg = <0x0c>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&pndr_spkr_sd_n>;
+		pinctrl-0 = <&pndr_spkr_sd_n &wsa885x_irq_gpio>;
 		interrupt-gpios = <&tlmm 77 GPIO_ACTIVE_HIGH>;
 		powerdown-gpios = <&pmh0110_f_gpios 11 GPIO_ACTIVE_LOW>;
 		vdd-1p8-supply = <&L2G>;
