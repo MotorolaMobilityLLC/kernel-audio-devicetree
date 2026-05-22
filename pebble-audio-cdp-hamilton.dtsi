@@ -12,7 +12,7 @@
 	status = "disabled";
 };
 
-&canoe_snd {
+&art_snd {
 	qcom,model = "pebble-cdp-snd-card";
 	qcom,wcn-bt = <1>;
 	qcom,msm_audio_ssr_devs = <&audio_gpr>, <&lpi_tlmm>,
