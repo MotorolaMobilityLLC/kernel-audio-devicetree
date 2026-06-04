@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  */
 
 #include "pebble-audio-mtp.dtsi"
@@ -9,7 +9,7 @@
 	status = "disabled";
 };
 
-&art_snd {
+&canoe_snd {
 	qcom,model = "pebble-mtp-snd-card";
 	qcom,wcn-bt = <1>;
 	qcom,msm_audio_ssr_devs = <&audio_gpr>, <&lpi_tlmm>,
