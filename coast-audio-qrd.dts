@@ -1,0 +1,16 @@
+/*
+ * SPDX-License-Identifier: BSD-3-Clause
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "coast-audio-qrd.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Coast QRD";
+	compatible = "qcom,coast-qrd", "qcom,qrd", "qcom,coast";
+	qcom,msm-id = <800 0x10000>, <800 0x10001>;
+	qcom,board-id = <0x1000b 0x0>;
+};
