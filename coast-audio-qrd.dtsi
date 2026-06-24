@@ -14,9 +14,24 @@
 #include "wsa8855-i2c.dtsi"
 #include "wcd.dtsi"
 
+&wcd939x_reset_active {
+	pins = "gpio55";
+};
+
+&wcd939x_reset_sleep {
+	pins = "gpio55";
+};
+
 &tlmm {
+	wsa_reset_gpio: wsa-reset-gpio {
+		pins = "gpio124";
+		function = "gpio";
+		bias-pull-up;
+		drive-strength = <2>;
+	};
+
 	wsa_irq_pullup: wsa_irq_pullup {
-		pins = "gpio98";
+		pins = "gpio154";
 		function = "gpio";
 		bias-pull-up;
 		drive-strength = <2>;
@@ -24,11 +39,12 @@
 };
 
 &wsa885x_i2c {
-	pinctrl-0 = <&pndr_spkr_sd_n
+	pinctrl-0 = <&wsa_reset_gpio
 		&wsa_irq_pullup>;
-	interrupt-gpios = <&tlmm 98 GPIO_ACTIVE_HIGH>;
-	vdd-1p8-supply = <&L2D>;
-	vdd-io-supply = <&L4G>;
+	interrupt-gpios = <&tlmm 154 GPIO_ACTIVE_HIGH>;
+	powerdown-gpios = <&tlmm 124 GPIO_ACTIVE_LOW>;
+	vdd-1p8-supply = <&L7B>;
+	vdd-io-supply = <&L7B>;
 };
 
 &swr_tx_clk_active {
@@ -65,10 +81,28 @@
 
 &wcd939x_codec {
 	status = "okay";
-	cdc-vdd-px-supply = <&L3F>;
+	cdc-vdd-rx-supply = <&L7B>;
+	qcom,cdc-vdd-rx-voltage = <1800000 1800000>;
 	qcom,cdc-vdd-rx-current = <45010>;
+	qcom,cdc-vdd-rx-lpm-supported = <1>;
+
+	cdc-vdd-tx-supply = <&L7B>;
+	qcom,cdc-vdd-tx-voltage = <1800000 1800000>;
 	qcom,cdc-vdd-tx-current = <45010>;
-	qcom,cdc-vdd-px-current = <5000>;
+	qcom,cdc-vdd-tx-lpm-supported = <1>;
+
+	cdc-vdd-buck-supply = <&L7B>;
+	qcom,cdc-vdd-buck-voltage = <1800000 1800000>;
+	qcom,cdc-vdd-buck-current = <650000>;
+	qcom,cdc-vdd-buck-lpm-supported = <1>;
+
+	cdc-vdd-mic-bias-supply = <&BOB1>;
+	qcom,cdc-vdd-mic-bias-voltage = <3296000 3296000>;
+	qcom,cdc-vdd-mic-bias-current = <30000>;
+
+	cdc-vdd-px-supply = <&L7G>;
+	qcom,cdc-vdd-px-voltage = <1800000 1800000>;
+	qcom,cdc-vdd-px-current = <15000>;
 	/* 0 for digital crosstalk disabled,
 	 * 1 for digital crosstalk with local sensed a-xtalk enabled, and
 	 * 2 for digital crosstalk with remote sensed a-xtalk enabled.
