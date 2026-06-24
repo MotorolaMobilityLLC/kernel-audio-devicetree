@@ -362,7 +362,7 @@
 		};
 	};
 
-	lpi_dmic0_clk_active: lpi_dmic0_clk_active {
+	lpi_dmic1_clk_active: lpi_dmic1_clk_active {
 		mux {
 			pins = "gpio6";
 			function = "func1";
@@ -375,7 +375,7 @@
 		};
 	};
 
-	lpi_dmic0_clk_sleep: lpi_dmic0_clk_sleep {
+	lpi_dmic1_clk_sleep: lpi_dmic1_clk_sleep {
 		mux {
 			pins = "gpio6";
 			function = "func1";
@@ -389,7 +389,7 @@
 		};
 	};
 
-	va_lpi_i2s0_clk_active: va_lpi_i2s0_clk_active {
+	va_lpi_i2s1_clk_active: va_lpi_i2s1_clk_active {
 		mux {
 			pins = "gpio6";
 			function = "func2";
@@ -403,7 +403,7 @@
 		};
 	};
 
-	va_lpi_i2s0_clk_sleep: va_lpi_i2s0_clk_sleep {
+	va_lpi_i2s1_clk_sleep: va_lpi_i2s1_clk_sleep {
 		mux {
 			pins = "gpio6";
 			function = "func2";
@@ -417,7 +417,7 @@
 		};
 	};
 
-	lpi_dmic0_data_active: lpi_dmic0_data_active {
+	lpi_dmic1_data_active: lpi_dmic1_data_active {
 		mux {
 			pins = "gpio7";
 			function = "func1";
@@ -430,7 +430,7 @@
 		};
 	};
 
-	lpi_dmic0_data_sleep: lpi_dmic0_data_sleep {
+	lpi_dmic1_data_sleep: lpi_dmic1_data_sleep {
 		mux {
 			pins = "gpio7";
 			function = "func1";
@@ -444,7 +444,7 @@
 		};
 	};
 
-	va_lpi_i2s0_ws_active: va_lpi_i2s0_ws_active {
+	va_lpi_i2s1_ws_active: va_lpi_i2s1_ws_active {
 		mux {
 			pins = "gpio7";
 			function = "func2";
@@ -458,7 +458,7 @@
 		};
 	};
 
-	va_lpi_i2s0_ws_sleep: va_lpi_i2s0_ws_sleep {
+	va_lpi_i2s1_ws_sleep: va_lpi_i2s1_ws_sleep {
 		mux {
 			pins = "gpio7";
 			function = "func2";
@@ -472,7 +472,7 @@
 		};
 	};
 
-	lpi_dmic1_clk_active: lpi_dmic1_clk_active {
+	lpi_dmic2_clk_active: lpi_dmic2_clk_active {
 		mux {
 			pins = "gpio8";
 			function = "func1";
@@ -485,7 +485,7 @@
 		};
 	};
 
-	lpi_dmic1_clk_sleep: lpi_dmic1_clk_sleep {
+	lpi_dmic2_clk_sleep: lpi_dmic2_clk_sleep {
 		mux {
 			pins = "gpio8";
 			function = "func1";
@@ -499,7 +499,7 @@
 		};
 	};
 
-	va_lpi_i2s0_data0_active: va_lpi_i2s0_data0_active {
+	va_lpi_i2s1_data0_active: va_lpi_i2s1_data0_active {
 		mux {
 			pins = "gpio8";
 			function = "func2";
@@ -514,7 +514,7 @@
 		};
 	};
 
-	va_lpi_i2s0_data0_sleep: va_lpi_i2s0_data0_sleep {
+	va_lpi_i2s1_data0_sleep: va_lpi_i2s1_data0_sleep {
 		mux {
 			pins = "gpio8";
 			function = "func2";
@@ -528,7 +528,7 @@
 		};
 	};
 
-	lpi_dmic1_data_active: lpi_dmic1_data_active {
+	lpi_dmic2_data_active: lpi_dmic2_data_active {
 		mux {
 			pins = "gpio9";
 			function = "func1";
@@ -541,7 +541,7 @@
 		};
 	};
 
-	lpi_dmic1_data_sleep: lpi_dmic1_data_sleep {
+	lpi_dmic2_data_sleep: lpi_dmic2_data_sleep {
 		mux {
 			pins = "gpio9";
 			function = "func1";
@@ -555,7 +555,7 @@
 		};
 	};
 
-	va_lpi_i2s0_data1_active: va_lpi_i2s0_data1_active {
+	lpi_i2s1_data1_active: lpi_i2s1_data1_active {
 		mux {
 			pins = "gpio9";
 			function = "func2";
@@ -569,7 +569,7 @@
 		};
 	};
 
-	va_lpi_i2s0_data1_sleep: va_lpi_i2s0_data1_sleep {
+	lpi_i2s1_data1_sleep: lpi_i2s1_data1_sleep {
 		mux {
 			pins = "gpio9";
 			function = "func2";
@@ -606,7 +606,7 @@
 	};
 
 
-	lpi_i2s1_clk_active: lpi_i2s1_clk_active {
+	lpi_i2s2_clk_active: lpi_i2s2_clk_active {
 		mux {
 			pins = "gpio10";
 			function = "func1";
@@ -620,7 +620,7 @@
 		};
 	};
 
-	lpi_i2s1_clk_sleep: lpi_i2s1_clk_sleep {
+	lpi_i2s2_clk_sleep: lpi_i2s2_clk_sleep {
 		mux {
 			pins = "gpio10";
 			function = "func1";
@@ -634,35 +634,7 @@
 		};
 	};
 
-	wsa_swr_clk_active: wsa_swr_clk_active {
-		mux {
-			pins = "gpio10";
-			function = "func2";
-		};
-
-		config {
-			pins = "gpio10";
-			drive-strength = <2>;
-			slew-rate = <1>;
-			bias-disable;
-		};
-	};
-
-	wsa_swr_clk_sleep: wsa_swr_clk_sleep {
-		mux {
-			pins = "gpio10";
-			function = "func2";
-		};
-
-		config {
-			pins = "gpio10";
-			drive-strength = <2>;
-			input-enable;
-			bias-pull-down;
-		};
-	};
-
-	lpi_i2s1_ws_active: lpi_i2s1_ws_active {
+	lpi_i2s2_ws_active: lpi_i2s2_ws_active {
 		mux {
 			pins = "gpio11";
 			function = "func1";
@@ -676,7 +648,7 @@
 		};
 	};
 
-	lpi_i2s1_ws_sleep: lpi_i2s1_ws_sleep {
+	lpi_i2s2_ws_sleep: lpi_i2s2_ws_sleep {
 		mux {
 			pins = "gpio11";
 			function = "func1";
@@ -690,35 +662,7 @@
 		};
 	};
 
-	wsa_swr_data_active: wsa_swr_data_active {
-		mux {
-			pins = "gpio11";
-			function = "func2";
-		};
-
-		config {
-			pins = "gpio11";
-			drive-strength = <2>;
-			slew-rate = <1>;
-			bias-bus-hold;
-		};
-	};
-
-	wsa_swr_data_sleep: wsa_swr_data_sleep {
-		mux {
-			pins = "gpio11";
-			function = "func2";
-		};
-
-		config {
-			pins = "gpio11";
-			drive-strength = <2>;
-			input-enable;
-			bias-pull-down;
-		};
-	};
-
-	lpi_dmic2_clk_active: lpi_dmic2_clk_active {
+	lpi_dmic4_clk_active: lpi_dmic4_clk_active {
 		mux {
 			pins = "gpio12";
 			function = "func1";
@@ -731,7 +675,7 @@
 		};
 	};
 
-	lpi_dmic2_clk_sleep: lpi_dmic2_clk_sleep {
+	lpi_dmic4_clk_sleep: lpi_dmic4_clk_sleep {
 		mux {
 			pins = "gpio12";
 			function = "func1";
@@ -745,7 +689,7 @@
 		};
 	};
 
-	lpi_i2s3_clk_active: lpi_i2s3_clk_active {
+	lpi_i2s2_clk_active: lpi_i2s2_clk_active {
 		mux {
 			pins = "gpio12";
 			function = "func2";
@@ -759,7 +703,7 @@
 		};
 	};
 
-	lpi_i2s3_clk_sleep: lpi_i2s3_clk_sleep {
+	lpi_i2s2_clk_sleep: lpi_i2s2_clk_sleep {
 		mux {
 			pins = "gpio12";
 			function = "func2";
@@ -773,7 +717,7 @@
 		};
 	};
 
-	lpi_dmic2_data_active: lpi_dmic2_data_active {
+	lpi_dmic4_data_active: lpi_dmic4_data_active {
 		mux {
 			pins = "gpio13";
 			function = "func1";
@@ -786,7 +730,7 @@
 		};
 	};
 
-	lpi_dmic2_data_sleep: lpi_dmic2_data_sleep {
+	lpi_dmic4_data_sleep: lpi_dmic4_data_sleep {
 		mux {
 			pins = "gpio13";
 			function = "func1";
@@ -800,7 +744,7 @@
 		};
 	};
 
-	lpi_i2s3_ws_active: lpi_i2s3_ws_active {
+	lpi_i2s2_data1_active: lpi_i2s2_data1_active {
 		mux {
 			pins = "gpio13";
 			function = "func2";
@@ -814,7 +758,7 @@
 		};
 	};
 
-	lpi_i2s3_ws_sleep: lpi_i2s3_ws_sleep {
+	lpi_i2s2_data1_sleep: lpi_i2s2_data1_sleep {
 		mux {
 			pins = "gpio13";
 			function = "func2";
@@ -900,38 +844,10 @@
 		};
 	};
 
-	swr_tx_clk1_active: swr_tx_clk1_active {
-		mux {
-			pins = "gpio14";
-			function = "func2";
-		};
-
-		config {
-			pins = "gpio14";
-			drive-strength = <4>;
-			slew-rate = <1>;
-			bias-disable;
-		};
-	};
-
-	swr_tx_clk1_sleep: swr_tx_clk1_sleep {
-		mux {
-			pins = "gpio14";
-			function = "func2";
-			input-enable;
-			bias-pull-down;
-		};
-
-		config {
-			pins = "gpio14";
-			drive-strength = <2>;
-		};
-	};
-
 	ext_mclk1_d_active: ext_mclk1_d_active {
 		mux {
 			pins = "gpio14";
-			function = "func3";
+			function = "func2";
 		};
 
 		config {
@@ -942,7 +858,7 @@
 	ext_mclk1_d_sleep: ext_mclk1_d_sleep {
 		mux {
 			pins = "gpio14";
-			function = "func3";
+			function = "func2";
 		};
 
 		config {
@@ -950,7 +866,7 @@
 		};
 	};
 
-	lpi_i2s1_data0_active: lpi_i2s1_data0_active {
+	lpi_i2s4_clk_active: lpi_i2s4_clk_active {
 		mux {
 			pins = "gpio15";
 			function = "func1";
@@ -964,7 +880,7 @@
 		};
 	};
 
-	lpi_i2s1_data0_sleep: lpi_i2s1_data0_sleep {
+	lpi_i2s4_clk_sleep: lpi_i2s4_clk_sleep {
 		mux {
 			pins = "gpio15";
 			function = "func1";
@@ -1006,7 +922,7 @@
 		};
 	};
 
-	lpi_i2s1_data1_active: lpi_i2s1_data1_active {
+	lpi_i2s4_ws_active: lpi_i2s4_ws_active {
 		mux {
 			pins = "gpio16";
 			function = "func1";
@@ -1020,7 +936,7 @@
 		};
 	};
 
-	lpi_i2s1_data1_sleep: lpi_i2s1_data1_sleep {
+	lpi_i2s4_ws_sleep: lpi_i2s4_ws_sleep {
 		mux {
 			pins = "gpio16";
 			function = "func1";
@@ -1062,7 +978,7 @@
 		};
 	};
 
-	lpi_dmic3_clk_active: lpi_dmic3_clk_active {
+	lpi_i2s4_data0_active: lpi_i2s0_clk_active {
 		mux {
 			pins = "gpio17";
 			function = "func1";
@@ -1075,7 +991,7 @@
 		};
 	};
 
-	lpi_dmic3_clk_sleep: lpi_dmic3_clk_sleep {
+	lpi_i2s4_data0_sleep: lpi_i2s4_data0_sleep {
 		mux {
 			pins = "gpio17";
 			function = "func1";
@@ -1089,65 +1005,10 @@
 		};
 	};
 
-	lpi_i2s3_data0_active: lpi_i2s3_data0_active {
-		mux {
-			pins = "gpio17";
-			function = "func2";
-		};
-
-		config {
-			pins = "gpio17";
-			drive-strength = <8>;   /* 8 mA */
-			bias-disable;           /* NO PULL */
-			output-high;
-		};
-	};
-
-	lpi_i2s3_data0_sleep: lpi_i2s3_data0_sleep {
-		mux {
-			pins = "gpio17";
-			function = "func2";
-		};
-
-		config {
-			pins = "gpio17";
-			drive-strength = <2>;   /* 2 mA */
-			bias-pull-down;         /* PULL DOWN */
-			input-enable;
-		};
-	};
-
-	lpi_dmic3_data_active: lpi_dmic3_data_active {
+	lpi_i2s4_data1_active: lpi_i2s4_data1_active {
 		mux {
 			pins = "gpio18";
 			function = "func1";
-		};
-
-		config {
-			pins ="gpio18";
-			drive-strength = <8>;
-			input-enable;
-		};
-	};
-
-	lpi_dmic3_data_sleep: lpi_dmic3_data_sleep {
-		mux {
-			pins = "gpio18";
-			function = "func1";
-		};
-
-		config {
-			pins = "gpio18";
-			drive-strength = <2>;
-			pull-down;
-			input-enable;
-		};
-	};
-
-	lpi_i2s3_data1_active: lpi_i2s3_data1_active {
-		mux {
-			pins = "gpio18";
-			function = "func2";
 		};
 
 		config {
@@ -1158,42 +1019,14 @@
 		};
 	};
 
-	lpi_i2s3_data1_sleep: lpi_i2s3_data1_sleep {
+	lpi_i2s4_data1_sleep: lpi_i2s4_data1_sleep {
 		mux {
 			pins = "gpio18";
-			function = "func2";
-		};
-
-		config {
-			pins = "gpio18";
-			drive-strength = <2>;   /* 2 mA */
-			bias-pull-down;         /* PULL DOWN */
-			input-enable;
-		};
-	};
-
-	lpi_i2s2_clk_active: lpi_i2s2_clk_active {
-		mux {
-			pins = "gpio19";
 			function = "func1";
 		};
 
 		config {
-			pins = "gpio19";
-			drive-strength = <8>;   /* 8 mA */
-			bias-disable;           /* NO PULL */
-			output-high;
-		};
-	};
-
-	lpi_i2s2_clk_sleep: lpi_i2s2_clk_sleep {
-		mux {
-			pins = "gpio19";
-			function = "func1";
-		};
-
-		config {
-			pins = "gpio19";
+			pins = "gpio18";
 			drive-strength = <2>;   /* 2 mA */
 			bias-pull-down;         /* PULL DOWN */
 			input-enable;
@@ -1203,7 +1036,7 @@
 	slimbus_clk_active: slimbus_clk_active {
 		mux {
 			pins = "gpio19";
-			function = "func2";
+			function = "func1";
 		};
 
 		config {
@@ -1214,7 +1047,7 @@
 	slimbus_clk_sleep: slimbus_clk_sleep {
 		mux {
 			pins = "gpio19";
-			function = "func2";
+			function = "func1";
 		};
 
 		config {
@@ -1225,7 +1058,7 @@
 	qca_swr_clk_active: qca_swr_clk_active {
 		mux {
 			pins = "gpio19";
-			function = "func3";
+			function = "func2";
 		};
 
 		config {
@@ -1239,7 +1072,7 @@
 	qca_swr_clk_sleep: qca_swr_clk_sleep {
 		mux {
 			pins = "gpio19";
-			function = "func3";
+			function = "func2";
 		};
 
 		config {
@@ -1250,38 +1083,10 @@
 		};
 	};
 
-	lpi_i2s2_ws_active: lpi_i2s2_ws_active {
-		mux {
-			pins = "gpio20";
-			function = "func1";
-		};
-
-		config {
-			pins = "gpio20";
-			drive-strength = <8>;   /* 8 mA */
-			bias-disable;           /* NO PULL */
-			output-high;
-		};
-	};
-
-	lpi_i2s2_ws_sleep: lpi_i2s2_ws_sleep {
-		mux {
-			pins = "gpio20";
-			function = "func1";
-		};
-
-		config {
-			pins = "gpio20";
-			drive-strength = <2>;   /* 2 mA */
-			bias-pull-down;         /* PULL DOWN */
-			input-enable;
-		};
-	};
-
 	slimbus_data_active: slimbus_data_active {
 		mux {
 			pins = "gpio20";
-			function = "func2";
+			function = "func1";
 		};
 
 		config {
@@ -1292,7 +1097,7 @@
 	slimbus_data_sleep: slimbus_data_sleep {
 		mux {
 			pins = "gpio20";
-			function = "func2";
+			function = "func1";
 		};
 
 		config {
@@ -1303,7 +1108,7 @@
 	qca_swr_data_active: qca_swr_data_active {
 		mux {
 			pins = "gpio20";
-			function = "func3";
+			function = "func2";
 		};
 
 		config {
@@ -1317,7 +1122,7 @@
 	qca_swr_data_sleep: qca_swr_data_sleep {
 		mux {
 			pins = "gpio20";
-			function = "func3";
+			function = "func2";
 		};
 
 		config {
@@ -1328,7 +1133,7 @@
 		};
 	};
 
-	lpi_i2s2_data0_active: lpi_i2s2_data0_active {
+	lpi_dmic3_clk_active: lpi_dmic3_clk_active {
 		mux {
 			pins = "gpio21";
 			function = "func1";
@@ -1342,7 +1147,7 @@
 		};
 	};
 
-	lpi_i2s2_data0_sleep: lpi_i2s2_data0_sleep {
+	lpi_dmic3_clk_sleep: lpi_dmic3_clk_sleep {
 		mux {
 			pins = "gpio21";
 			function = "func1";
@@ -1356,63 +1161,7 @@
 		};
 	};
 
-	wsa_swr_data1_active: wsa_swr_data1_active {
-		mux {
-			pins = "gpio21";
-			function = "func3";
-		};
-
-		config {
-			pins = "gpio21";
-			drive-strength = <2>;
-			slew-rate = <1>;
-			bias-bus-hold;
-		};
-	};
-
-	wsa_swr_data1_sleep: wsa_swr_data1_sleep {
-		mux {
-			pins = "gpio21";
-			function = "func3";
-		};
-
-		config {
-			pins = "gpio21";
-			drive-strength = <2>;
-			input-enable;
-			bias-pull-down;
-		};
-	};
-
-	lpi_i2s1_data2_active: lpi_i2s1_data2_active {
-		mux {
-			pins = "gpio21";
-			function = "func4";
-		};
-
-		config {
-			pins = "gpio21";
-			drive-strength = <8>;   /* 8 mA */
-			bias-disable;           /* NO PULL */
-			output-high;
-		};
-	};
-
-	lpi_i2s1_data2_sleep: lpi_i2s1_data2_sleep {
-		mux {
-			pins = "gpio21";
-			function = "func4";
-		};
-
-		config {
-			pins = "gpio21";
-			drive-strength = <2>;   /* 2 mA */
-			bias-pull-down;         /* PULL DOWN */
-			input-enable;
-		};
-	};
-
-	lpi_i2s2_data1_active: lpi_i2s2_data1_active {
+	lpi_dmic3_data_active: lpi_dmic3_data_active {
 		mux {
 			pins = "gpio22";
 			function = "func1";
@@ -1426,7 +1175,7 @@
 		};
 	};
 
-	lpi_i2s2_data1_sleep: lpi_i2s2_data1_sleep {
+	lpi_dmic3_data_sleep: lpi_dmic3_data_sleep {
 		mux {
 			pins = "gpio22";
 			function = "func1";
@@ -1459,62 +1208,6 @@
 
 		config {
 			pins = "gpio22";
-		};
-	};
-
-	lpi_i2s1_data3_active: lpi_i2s1_data3_active {
-		mux {
-			pins = "gpio22";
-			function = "func4";
-		};
-
-		config {
-			pins = "gpio22";
-			drive-strength = <8>;   /* 8 mA */
-			bias-disable;           /* NO PULL */
-			output-high;
-		};
-	};
-
-	lpi_i2s1_data3_sleep: lpi_i2s1_data3_sleep {
-		mux {
-			pins = "gpio22";
-			function = "func4";
-		};
-
-		config {
-			pins = "gpio22";
-			drive-strength = <2>;   /* 2 mA */
-			bias-pull-down;         /* PULL DOWN */
-			input-enable;
-		};
-	};
-
-	wsa2_swr_data1_active: wsa2_swr_data1_active {
-		mux {
-			pins = "gpio22";
-			function = "func5";
-		};
-
-		config {
-			pins = "gpio22";
-			drive-strength = <2>;
-			slew-rate = <1>;
-			bias-bus-hold;
-		};
-	};
-
-	wsa2_swr_data1_sleep: wsa2_swr_data1_sleep {
-		mux {
-			pins = "gpio22";
-			function = "func5";
-		};
-
-		config {
-			pins = "gpio22";
-			drive-strength = <2>;
-			input-enable;
-			bias-pull-down;
 		};
 	};
 };
