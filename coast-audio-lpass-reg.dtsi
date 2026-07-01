@@ -1,99 +1,124 @@
 /*
  * SPDX-License-Identifier: BSD-3-Clause
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-*/
+ */
 
-&cdc_tert_mi2s_gpios {
-	pinctrl-0 = <&va_lpi_i2s0_clk_active &va_lpi_i2s0_ws_active
-			&va_lpi_i2s0_data0_active &va_lpi_i2s0_data1_active>;
-	pinctrl-1 = <&va_lpi_i2s0_clk_sleep &va_lpi_i2s0_ws_sleep
-			&va_lpi_i2s0_data0_sleep &va_lpi_i2s0_data1_sleep>;
+&cdc_sen_mi2s_gpios {
+	status = "ok";
+};
+
+&cdc_pri_mi2s_gpios {
+	status = "ok";
 };
 
 &lpass_cdc {
-	qcom,num-macros = <3>;
-	qcom,rate-gen-base-addr = <0x7EED000>;
-	qcom,rate-gen-size = <0x1000>;
+	va_top_csr_core_regs = <0x33F00C0 0x33F00C4 0x33F00C8>;
+};
+
+&lpass_clk_mngr {
+	qcom,rx_mclk_mode_muxsel = <0x33A40D8>;
 };
 
 &lpass_clk_rsc {
-	qcom,rx_mclk_mode_muxsel = <0x73EC0D8>;
-	qcom,wsa_mclk_mode_muxsel = <0x73EA110>;
+	qcom,rx_mclk_mode_muxsel = <0x33A40D8>;
+	qcom,wsa_mclk_mode_muxsel = <0x33A20E0>;
 };
 
 &wsa_macro {
 	status = "disabled";
-	reg = <0x7300000 0x0>;
 };
 
 &wsa2_macro {
 	status = "disabled";
-	reg = <0x72A0000 0x0>;
-	/*Check IPCAT for below details*/
-	wsa_data_fs_ctl_reg = <0x736F000>;
 };
 
-/* WSA_SWR
- * vector# is within ESPI range (4096-5119) and use GIC_ESPI
- * vector# - 4096
- */
 &swr0 {
 	status = "disabled";
-	swrm-io-base = <0x7310000 0x0>;
-	interrupts = <GIC_ESPI 234 IRQ_TYPE_LEVEL_HIGH>;
 };
 
-/* WSA2_SWR */
 &swr3 {
 	status = "disabled";
-	swrm-io-base = <0x72B0000 0x0>;
-	interrupts = <GIC_ESPI 235 IRQ_TYPE_LEVEL_HIGH>;
 };
 
-&rx_macro  {
-	reg = <0x72C0000 0x0>;
-	/*Check IPCAT for address*/
-	qcom,rx_mclk_mode_muxsel = <0x73EC0D8>;
-	qcom,rx0-datahub-ch0-addr = <0x728E8C0>;
+&rx_macro {
+	reg = <0x3200000 0x0>;
+	qcom,rx-swr-gpios = <&rx_swr_gpios>;
+	qcom,rx_mclk_mode_muxsel = <0x33A40D8>;
+	clock-names = "lpass_audio_hw_vote";
+	clocks = <&lpass_audio_hw_vote 0>;
 };
 
-/* RX_SWR */
-&swr1 {
-	swrm-io-base = <0x72D0000 0x0>;
-	interrupts = <GIC_ESPI 219 IRQ_TYPE_LEVEL_HIGH>;
-	qcom,swr-num-dev = <2>;
-	qcom,swr-num-ports = <15>;
-	qcom,swr-port-mapping = <1 HPH_L 0x1>, <1 HPH_R 0x2>,
-				 <2 CLSH 0x3>, <3 COMP_L 0x1>,
-				 <3 COMP_R 0x2>, <4 LO 0x1>, <5 HAPT 0x1>,
-				 <6 PCM_OUT1 0x1>, <7 UT_A 0xF>,
-				 <8 HIFI_PCM_L 0x01>, <8 HIFI_PCM_R 0x2>,
-				 <9 GPPO 0x3>,
-				 <10 MM_A 0xF>, <11 UT_A 0xF>, <12 VO_A 0xF>,
-				 <13 PCMI 0xF>, <14 SWRM_RX_TX1 0x3>;
-	qcom,dynamic-port-map-supported = <0>;
-};
-
-&tx_macro  {
-	reg = <0x72E0000 0x0>;
-};
-
-/* TX_SWR
- * vector# is within SPI range (32-992) and Use GIC_SPI
- * To get the interrupt vector# - 32
- */
-&swr2 {
-	swrm-io-base = <0x7E90000 0x0>;
-	interrupts = <GIC_SPI 272 IRQ_TYPE_LEVEL_HIGH>,
-		     <GIC_SPI 296 IRQ_TYPE_LEVEL_HIGH>;
-};
-
-/* BT_SWR */
-&swr4 {
-	swrm-io-base = <0x074A0000 0x0>;
-	interrupts = <GIC_ESPI 202 IRQ_TYPE_LEVEL_HIGH>;
+&tx_macro {
+	reg = <0x3220000 0x0>;
 };
 
 &va_macro {
-	reg = <0x7EC0000 0x0>;
+	reg = <0x33F0000 0x0>;
+	qcom,va-swr-gpios = <&va_swr_gpios>;
+	clock-names = "lpass_audio_hw_vote";
+	clocks = <&lpass_audio_hw_vote 0>;
+};
+
+&swr1 {
+	swrm-io-base = <0x3210000 0x0>;
+	interrupts = <GIC_SPI 155 IRQ_TYPE_LEVEL_HIGH>;
+	qcom,swr-master-version = <0x01070000>;
+	clock-names = "lpass_audio_hw_vote";
+	clocks = <&lpass_audio_hw_vote 0>;
+};
+
+&swr2 {
+	swrm-io-base = <0x33B0000 0x0>;
+	interrupts = <GIC_SPI 496 IRQ_TYPE_LEVEL_HIGH>,
+		<GIC_SPI 140 IRQ_TYPE_LEVEL_HIGH>;
+	qcom,swr-master-version = <0x01070000>;
+	qcom,swr-port-mapping = <1 SWRM_TX1_CH1 0x1>, <1 SWRM_TX1_CH2 0x2>,
+				<1 SWRM_TX1_CH3 0x4>, <1 SWRM_TX1_CH4 0x8>,
+				<2 SWRM_TX2_CH1 0x1>, <2 SWRM_TX2_CH2 0x2>,
+				<2 SWRM_TX2_CH3 0x4>, <2 SWRM_TX2_CH4 0x8>,
+				<3 SWRM_TX3_CH1 0x1>, <3 SWRM_TX3_CH2 0x2>,
+				<3 SWRM_TX3_CH3 0x4>, <3 SWRM_TX3_CH4 0x8>;
+	clock-names = "lpass_audio_hw_vote";
+	clocks = <&lpass_audio_hw_vote 0>;
+};
+
+&swr4 {
+	swrm-io-base = <0x031E0000 0x0>;
+	interrupts = <GIC_SPI 363 IRQ_TYPE_LEVEL_HIGH>;
+	qcom,swr-num-ports = <8>;
+	clock-names = "lpass_audio_hw_vote";
+	clocks = <&lpass_audio_hw_vote 0>;
+	qcom,swr-master-version = <0x02010000>;
+};
+
+&lpi_tlmm {
+	reg = <0x3440000 0x0>;
+	qcom,gpios-count = <23>;
+	qcom,slew-reg = <0x3440000 0x0>;
+};
+
+&va_swr_gpios {
+	qcom,chip-wakeup-reg = <0xF175008>;
+};
+
+
+&lpass_cdc {
+	qcom,num-macros = <3>;
+};
+
+&lpass_clk_rsc {
+	qcom,rx_mclk_mode_muxsel = <0x33A40D8>;
+	qcom,wsa_mclk_mode_muxsel = <0x33A20E0>;
+};
+
+&wsa_macro {
+	status = "disabled";
+};
+
+&wsa2_macro {
+	status = "disabled";
+};
+
+&rx_macro  {
+	qcom,rx_mclk_mode_muxsel = <0x33A40D8>;
 };
