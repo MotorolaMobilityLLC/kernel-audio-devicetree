@@ -54,6 +54,7 @@ dtbo-y += art-audio.dtbo \
                 art-audio-mtp-3.5mm.dtbo \
                 art-audio-qrd.dtbo \
                 art-audio-qrd-sku2.dtbo \
+                art-audio-hdk.dtbo \
                 art-audio-rumi.dtbo \
                 art-audio-rcm.dtbo \
                 art-audio-atp.dtbo \

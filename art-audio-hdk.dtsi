@@ -1,0 +1,21 @@
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * SPDX-License-Identifier: BSD-3-Clause
+*/
+
+#include "art-audio-qrd-sku2.dtsi"
+
+&wcd_usbss {
+	status = "okay";
+};
+
+&wsa885x_i2c {
+	qcom,battery_config = <2>;
+};
+
+&art_snd {
+	qcom,msm-mbhc-usbc-audio-supported = <0>;
+	qcom,msm-mbhc-hphl-swh = <1>;
+	qcom,msm-mbhc-gnd-swh = <1>;
+};
+
