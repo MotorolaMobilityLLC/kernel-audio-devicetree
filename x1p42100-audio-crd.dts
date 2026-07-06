@@ -15,3 +15,6 @@
 	qcom,board-id = <40 0>;
 };
 
+&x1e80100_snd {
+       qcom,wcn-bt = <0>;
+};
