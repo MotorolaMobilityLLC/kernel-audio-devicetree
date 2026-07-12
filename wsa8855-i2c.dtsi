@@ -20,6 +20,8 @@
 };
 
 &i2c3 {
+	clock-frequency = <400000>;
+	status = "okay";
 	wsa885x_i2c: wsa885x-i2c-codec@c {
 		compatible = "qcom,wsa885x-i2c";
 		reg = <0x0c>;
