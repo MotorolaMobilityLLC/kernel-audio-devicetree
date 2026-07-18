@@ -138,6 +138,7 @@
 
 		va_macro: va-macro@7660000 {
 			swr2: va_swr_master {
+				qcom,swr-master-version = <0x04000000>;
 			};
 		};
 
@@ -146,16 +147,19 @@
 
 		rx_macro: rx-macro@6AC0000 {
 			swr1: rx_swr_master {
+				qcom,swr-master-version = <0x04000000>;
 			};
 		};
 
 		wsa_macro: wsa-macro@6B00000 {
 			swr0: wsa_swr_master {
+				qcom,swr-master-version = <0x04000000>;
 			};
 		};
 
 		wsa2_macro: wsa2-macro@6AA0000 {
 			swr3: wsa2_swr_master {
+				qcom,swr-master-version = <0x04000000>;
 			};
 		};
 	};
