@@ -6,82 +6,9 @@
 /dts-v1/;
 /plugin/;
 
-#include "art-audio-cdp.dtsi"
-
-&wcd939x_reset_active {
-	pins = "gpio55";
-};
-
-&wcd939x_reset_sleep {
-	pins = "gpio55";
-};
-
-&tlmm {
-	wsa_reset_gpio: wsa-reset-gpio {
-		pins = "gpio124";
-		function = "gpio";
-		bias-pull-up;
-		drive-strength = <2>;
-	};
-
-	wsa_irq_pullup: wsa-irq-pullup {
-		pins = "gpio154";
-		function = "gpio";
-		bias-pull-up;
-		drive-strength = <2>;
-	};
-};
-
-&wcd939x_codec {
-	cdc-vdd-rx-supply = <&L7B>;
-	qcom,cdc-vdd-rx-voltage = <1800000 1800000>;
-	qcom,cdc-vdd-rx-current = <45010>;
-	qcom,cdc-vdd-rx-lpm-supported = <1>;
-
-	cdc-vdd-tx-supply = <&L7B>;
-	qcom,cdc-vdd-tx-voltage = <1800000 1800000>;
-	qcom,cdc-vdd-tx-current = <45010>;
-	qcom,cdc-vdd-tx-lpm-supported = <1>;
-
-	cdc-vdd-buck-supply = <&L7B>;
-	qcom,cdc-vdd-buck-voltage = <1800000 1800000>;
-	qcom,cdc-vdd-buck-current = <650000>;
-	qcom,cdc-vdd-buck-lpm-supported = <1>;
-
-	cdc-vdd-mic-bias-supply = <&BOB1>;
-	qcom,cdc-vdd-mic-bias-voltage = <3296000 3296000>;
-	qcom,cdc-vdd-mic-bias-current = <30000>;
-
-	cdc-vdd-px-supply = <&L7G>;
-	qcom,cdc-vdd-px-voltage = <1800000 1800000>;
-	qcom,cdc-vdd-px-current = <15000>;
-};
-
-&wsa885x_i2c {
-	pinctrl-0 = <&wsa_reset_gpio
-		&wsa_irq_pullup>;
-	interrupt-gpios = <&tlmm 154 GPIO_ACTIVE_HIGH>;
-	powerdown-gpios = <&tlmm 124 GPIO_ACTIVE_LOW>;
-	vdd-1p8-supply = <&L7B>;
-	vdd-io-supply = <&L7B>;
-};
-
-&rx_swr_haptics {
-	status = "disabled";
-	/delete-property/ swr-slave-supply;
-};
+#include "coast-audio-qrd.dtsi"
 
 &art_snd {
-	qcom,model = "coast-cdp-snd-card";
-	qcom,wcn-bt = <1>;
-	qcom,wcn-bt-ext = <1>;
-	qcom,ext-disp-audio-rx = <1>;
-	asoc-codec  = <&stub_codec>, <&lpass_cdc>,
-		      <&wcd939x_codec>, <&wsa885x_i2c>;
-	asoc-codec-names = "msm-stub-codec.1", "lpass-cdc",
-			 "wcd939x_codec", "wsa885x_i2c";
-	swr-haptics-unsupported;
-
 	qcom,audio-routing =
 		"AMIC1", "Analog Mic1",
 		"AMIC1", "MIC BIAS1",
@@ -103,22 +30,6 @@
 		"VA AMIC4", "VA MIC BIAS3",
 		"VA AMIC5", "Analog Mic5",
 		"VA AMIC5", "VA MIC BIAS4",
-		"TX DMIC0", "Digital Mic0",
-		"TX DMIC0", "MIC BIAS1",
-		"TX DMIC1", "Digital Mic1",
-		"TX DMIC1", "MIC BIAS1",
-		"TX DMIC2", "Digital Mic2",
-		"TX DMIC2", "MIC BIAS3",
-		"TX DMIC3", "Digital Mic3",
-		"TX DMIC3", "MIC BIAS3",
-		"TX DMIC4", "Digital Mic4",
-		"TX DMIC4", "MIC BIAS4",
-		"TX DMIC5", "Digital Mic5",
-		"TX DMIC5", "MIC BIAS4",
-		"TX DMIC6", "Digital Mic6",
-		"TX DMIC6", "MIC BIAS3",
-		"TX DMIC7", "Digital Mic7",
-		"TX DMIC7", "MIC BIAS4",
 		"IN1_HPHL", "HPHL_OUT",
 		"IN2_HPHR", "HPHR_OUT",
 		"IN3_EAR",  "AUX_OUT",
@@ -131,21 +42,8 @@
 		"VA SWR_INPUT", "WCD_TX_OUTPUT",
 		"VA_AIF1 CAP", "VA_SWR_CLK",
 		"VA_AIF2 CAP", "VA_SWR_CLK",
-		"VA_AIF3 CAP", "VA_SWR_CLK",
-		"VA DMIC0", "Digital Mic0",
-		"VA DMIC1", "Digital Mic1",
-		"VA DMIC2", "Digital Mic2",
-		"VA DMIC3", "Digital Mic3",
-		"VA DMIC4", "Digital Mic4",
-		"VA DMIC5", "Digital Mic5",
-		"VA DMIC6", "Digital Mic6",
-		"VA DMIC7", "Digital Mic7",
-		"VA DMIC0", "VA MIC BIAS1",
-		"VA DMIC1", "VA MIC BIAS1",
-		"VA DMIC2", "VA MIC BIAS3",
-		"VA DMIC3", "VA MIC BIAS3",
-		"VA DMIC4", "VA MIC BIAS4",
-		"VA DMIC5", "VA MIC BIAS4",
-		"VA DMIC6", "VA MIC BIAS3",
-		"VA DMIC7", "VA MIC BIAS4";
+		"VA_AIF3 CAP", "VA_SWR_CLK";
+	qcom,msm-mbhc-usbc-audio-supported = <0>;
+	qcom,msm-mbhc-hphl-swh = <1>;
+	qcom,msm-mbhc-gnd-swh = <1>;
 };
