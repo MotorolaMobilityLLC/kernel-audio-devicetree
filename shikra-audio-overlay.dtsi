@@ -75,7 +75,7 @@
 		pinctrl-names = "aud_active", "aud_sleep";
 		pinctrl-0 = <&tlmm_swr_tx_clk_active &tlmm_swr_tx_data0_active>;
 		pinctrl-1 = <&tlmm_swr_tx_clk_sleep &tlmm_swr_tx_data0_sleep>;
-		qcom,chip-wakeup-reg = <0x5A4008>;
+		qcom,chip-wakeup-reg = <0x56A008>;
 		qcom,chip-wakeup-maskbit = <7>;
 		qcom,chip-wakeup-default-val = <0x1>;
 		#gpio-cells = <0>;
@@ -230,7 +230,7 @@
 		qcom,cdc-pa-vpos-current = <2400000>;
 
 		cdc-vdd-mic-bias-supply = <&L22A>;
-		qcom,cdc-vdd-mic-bias-voltage = <3200000 3204000>;
+		qcom,cdc-vdd-mic-bias-voltage = <3200000 3304000>;
 		qcom,cdc-vdd-mic-bias-current = <50000>;
 		qcom,cdc-vdd-mic-bias-lpm-supported = <1>;
 

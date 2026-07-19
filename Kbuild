@@ -54,6 +54,7 @@ dtbo-y += art-audio.dtbo \
                 art-audio-mtp-3.5mm.dtbo \
                 art-audio-qrd.dtbo \
                 art-audio-qrd-sku2.dtbo \
+                art-audio-hdk.dtbo \
                 art-audio-rumi.dtbo \
                 art-audio-rcm.dtbo \
                 art-audio-atp.dtbo \
@@ -130,6 +131,8 @@ dtbo-$(CONFIG_ARCH_PARROT) += parrot-audio.dtbo \
 
 ifeq ($(CONFIG_ARCH_SHIKRA), y)
 dtbo-y += shikra-audio-rumi.dtbo\
+                shikra-audio-qcs-atp.dtbo \
+                shikra-audio-qcm-atp.dtbo \
                 shikra-audio-qcs.dtbo\
                 shikra-audio-qcm.dtbo
 endif
@@ -141,7 +144,8 @@ dtbo-y += kera-audio.dtbo \
                 kera-audio-mtp.dtbo \
                 kera-audio-mtp-qmp1000.dtbo \
                 kera-audio-qrd.dtbo \
-                kera-audio-rcm.dtbo
+                kera-audio-rcm.dtbo \
+                kera-audio-rcm-orne.dtbo
 endif
 
  always-y    := $(dtb-y) $(dtbo-y)
