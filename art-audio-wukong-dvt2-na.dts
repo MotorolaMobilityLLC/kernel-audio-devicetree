@@ -38,6 +38,10 @@
 	};
 };
 
+&aw882xxacf_rcv {
+	rec-switch-en-gpio = <&tlmm 12 0>;
+};
+
 &art_snd {
 	aw882xx_hac_supported = <1>;
 	asoc-codec  = <&stub_codec>, <&lpass_cdc>,

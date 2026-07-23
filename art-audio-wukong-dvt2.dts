@@ -16,3 +16,7 @@
 			, <755 0x10000>;
 	qcom,board-id = <0x41 0xB200>;
 };
+
+&aw882xxacf_rcv {
+	rec-switch-en-gpio = <&tlmm 12 0>;
+};
