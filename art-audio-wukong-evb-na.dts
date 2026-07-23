@@ -17,7 +17,7 @@
 			   "qcom,mtp";
 	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>
 			, <755 0x10000>;
-	qcom,board-id = <(WUKONG_RADIO_NA << 8 | 0x41) 9100>;
+	qcom,board-id = <(WUKONG_RADIO_NA << 8 | 0x41) 0x9100>;
 };
 
 &i2c3 {

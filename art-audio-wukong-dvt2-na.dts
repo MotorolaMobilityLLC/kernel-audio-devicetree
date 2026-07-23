@@ -1,0 +1,78 @@
+/*
+ * SPDX-License-Identifier: BSD-3-Clause
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * base art-audio-mtp.dts 
+*/
+
+/dts-v1/;
+/plugin/;
+
+#include "art-audio-moto-wukong-common.dtsi"
+
+#define WUKONG_RADIO_NA 2
+
+ / {
+	model = "wukong";
+	compatible = "qcom,art-mtp", "qcom,art", "qcom,artp-mtp", "qcom,artp",
+			   "qcom,mtp";
+	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>
+			, <755 0x10000>;
+	qcom,board-id = <(WUKONG_RADIO_NA << 8 | 0x41) 0xB200>;
+};
+
+&i2c3 {
+	aw882xxacf_hac: aw882xx_smartpa@37 {
+		compatible = "awinic,aw882xx_smartpa";
+		reg = <0x37>;
+		reset-gpio = <&tlmm 173 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&aw_hac_int_default &aw882xx_hac_reset_default>;
+		irq-gpio = <&tlmm 174 0x2008>;
+		sound-channel = <2>; /*0:pri_l 1:pri_r 2:sec_l 3:sec_r*/
+		aw-re-min = <4000>;
+		aw-re-max= <30000>;
+		rename-flag = <1>;
+		aw-cali-mode = "none";
+		monitor-mode = "kernel_monitor";
+		status = "okay";
+	};
+};
+
+&art_snd {
+	aw882xx_hac_supported = <1>;
+	asoc-codec  = <&stub_codec>, <&lpass_cdc>,
+				<&rx_swr_haptics>,
+				<&aw882xxacf_rcv>, <&aw882xxacf_spk>,
+				<&aw882xxacf_hac>;
+	asoc-codec-names = "msm-stub-codec.1", "lpass-cdc",
+				"swr-haptics",
+				"aw882xx_smartpa-0034", "aw882xx_smartpa-0035",
+				"aw882xx_smartpa-0037";
+};
+
+&tlmm {
+	aw_hac_int_default: aw_hac_int_default {
+		mux {
+			pins = "gpio174";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio174";
+				bias-pull-up;
+				input-enable;
+		};
+	};
+	aw882xx_hac_reset_default: aw882xx_hac_reset_default {
+		mux {
+			pins = "gpio173";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio173";
+				bias-disable;
+				output-enable;
+		};
+	};
+};
