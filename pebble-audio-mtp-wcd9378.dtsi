@@ -33,6 +33,10 @@
 	cdc-vdd-io-supply = <&L3F>;
 };
 
+&wsa885x_irq_gpio {
+	pins = "gpio98";
+};
+
 &wsa885x_i2c {
 	interrupt-gpios = <&tlmm 98 GPIO_ACTIVE_HIGH>;
 	vdd-1p8-supply = <&L2D>;
