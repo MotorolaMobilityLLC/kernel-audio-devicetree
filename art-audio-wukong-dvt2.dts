@@ -19,4 +19,9 @@
 
 &aw882xxacf_rcv {
 	rec-switch-en-gpio = <&tlmm 12 0>;
+	awinic,use-dvt2-firmware;
+};
+
+&aw882xxacf_spk {
+	awinic,use-dvt2-firmware;
 };
