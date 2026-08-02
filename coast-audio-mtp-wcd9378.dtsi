@@ -12,6 +12,7 @@
 #include "lpass-cdc-gpio.dtsi"
 #include "coast-audio-lpass-reg.dtsi"
 #include "wcd.dtsi"
+#include <dt-bindings/gpio/gpio.h>
 
 &cdc_quin_mi2s_gpios {
 	status = "disabled";
@@ -71,7 +72,7 @@
 
 &wcd9378_codec {
 	status = "okay";
-	cdc-vdd-rxtx-supply = <&L7B>;    //need to be checked
+	cdc-vdd-rxtx-supply = <&L7B>;
 	qcom,cdc-vdd-rxtx-voltage = <1800000 1800000>;
 	qcom,cdc-vdd-rxtx-current = <30000>;
 	qcom,cdc-vdd-rxtx-lpm-supported = <1>;
@@ -81,7 +82,7 @@
 	qcom,cdc-vdd-io-current = <20000>;
 	qcom,cdc-vdd-io-lpm-supported = <1>;
 
-	cdc-vdd-buck-supply = <&L15B>;
+	cdc-vdd-buck-supply = <&L7B>;
 	qcom,cdc-vdd-buck-voltage = <1800000 1800000>;
 	qcom,cdc-vdd-buck-current = <650000>;
 	qcom,cdc-vdd-buck-lpm-supported = <1>;
@@ -103,6 +104,10 @@
 &rx_swr_haptics {
 	status = "disabled";
 	/delete-property/ swr-slave-supply;
+};
+
+&lpass_bt_swr {
+	status = "disabled";
 };
 
 &art_snd {
@@ -133,7 +138,7 @@
 	qcom,cdc-dmic01-gpios = <&cdc_dmic01_gpios>;
 	qcom,cdc-dmic23-gpios = <&cdc_dmic23_gpios>;
 	qcom,msm_audio_ssr_devs = <&audio_gpr>, <&lpi_tlmm>,
-				<&lpass_cdc>, <&lpass_bt_swr>;
+				<&lpass_cdc>;
 
 	qcom,audio-routing =
 			"AMIC2", "Analog Mic2",

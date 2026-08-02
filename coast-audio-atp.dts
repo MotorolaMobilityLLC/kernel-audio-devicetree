@@ -11,6 +11,6 @@
 / {
 	model = "Qualcomm Technologies, Inc. Coast ATP";
 	compatible = "qcom,coast-atp", "qcom,atp", "qcom,coast";
-	qcom,msm-id = <761 0x10000>;
+	qcom,msm-id = <761 0x10000>, <797 0x10000>;
 	qcom,board-id = <0x10021 0x0>;
 };

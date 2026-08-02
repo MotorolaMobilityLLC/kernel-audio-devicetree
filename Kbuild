@@ -148,6 +148,16 @@ dtbo-y += kera-audio.dtbo \
                 kera-audio-rcm-orne.dtbo
 endif
 
+ifeq ($(CONFIG_ARCH_COAST), y)
+dtbo-y += coast-audio.dtbo \
+                coast-audio-cdp.dtbo \
+                coast-audio-mtp.dtbo \
+                coast-audio-mtp-qmp.dtbo \
+                coast-audio-mtp-wcd9378.dtbo \
+                coast-audio-qrd.dtbo \
+                coast-audio-atp.dtbo
+endif
+
  always-y    := $(dtb-y) $(dtbo-y)
  subdir-y    := $(dts-dirs)
  clean-files    := *.dtb *.dtbo
