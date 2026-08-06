@@ -689,7 +689,7 @@
 		};
 	};
 
-	lpi_i2s2_clk_active: lpi_i2s2_clk_active {
+	lpi_i2s2_data0_active: lpi_i2s2_data0_active {
 		mux {
 			pins = "gpio12";
 			function = "func2";
@@ -703,7 +703,7 @@
 		};
 	};
 
-	lpi_i2s2_clk_sleep: lpi_i2s2_clk_sleep {
+	lpi_i2s2_data0_sleep: lpi_i2s2_data0_sleep {
 		mux {
 			pins = "gpio12";
 			function = "func2";
@@ -978,7 +978,7 @@
 		};
 	};
 
-	lpi_i2s4_data0_active: lpi_i2s0_clk_active {
+	lpi_i2s4_data0_active: lpi_i2s4_data0_active {
 		mux {
 			pins = "gpio17";
 			function = "func1";

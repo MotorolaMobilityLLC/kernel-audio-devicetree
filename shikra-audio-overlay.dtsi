@@ -99,10 +99,22 @@
 
 };
 
+/*
+ * qcom,lpass-cdc-version mapping:
+ * LPASS_CDC_VERSION_1_0  0x0001
+ * LPASS_CDC_VERSION_1_1  0x0002
+ * LPASS_CDC_VERSION_1_2  0x0003
+ * LPASS_CDC_VERSION_2_0  0x0004
+ * LPASS_CDC_VERSION_2_1  0x0005
+ * LPASS_CDC_VERSION_2_5  0x0006
+ * LPASS_CDC_VERSION_2_6  0x0007
+ * LPASS_CDC_VERSION_2_85 0x0008
+ * LPASS_CDC_VERSION_4_0  0x0009
+ */
 &lpass_cdc {
 	qcom,num-macros = <2>;
 	status = "okay";
-	qcom,lpass-cdc-version = <7>;
+	qcom,lpass-cdc-version = <9>; /* LPASS_CDC_VERSION_4_0 */
 
 	lpass_clk_rsc: lpass-cdc-clk-rsc-mngr {
 		compatible = "qcom,lpass-cdc-clk-rsc-mngr";
@@ -133,6 +145,7 @@
 			qcom,swr-num-ports = <4>;
 			qcom,swr-master-ee-val = <0>;
 			interrupt-names = "swr_master_irq", "swr_wake_irq";
+			qcom,swr-master-version = <0x04000000>;
 			qcom,swr-port-mapping = <1 SWRM_TX_PCM_OUT 0x3>,
 					<2 SWRM_TX1_CH1 0x1>, <2 SWRM_TX1_CH2 0x2>,
 					<2 SWRM_TX1_CH3 0x4>, <2 SWRM_TX1_CH4 0x8>,
@@ -175,6 +188,7 @@
 			qcom,swr-num-ports = <5>;
 			qcom,swr-master-ee-val = <0>;
 			swrm-io-base = <0x0A060000 0x0>;
+			qcom,swr-master-version = <0x04000000>;
 			interrupts = <GIC_SPI 330 IRQ_TYPE_LEVEL_HIGH>;
 			qcom,swr-port-mapping = <1 HPH_L 0x1>,
 				<1 HPH_R 0x2>, <2 CLSH 0x1>,

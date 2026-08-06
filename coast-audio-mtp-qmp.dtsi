@@ -7,12 +7,23 @@
 /plugin/;
 
 #include "lpass-audio-cdc-1.0.dtsi"
-#include "art-lpi.dtsi"
+#include "coast-lpi.dtsi"
 #include "lpass-audio-bt-swr.dtsi"
 #include "lpass-cdc-gpio.dtsi"
-#include "art-audio-lpass-reg.dtsi"
-#include "wsa8855-i2c.dtsi"
+#include "coast-audio-lpass-reg.dtsi"
 #include "wcd.dtsi"
+
+&cdc_quin_mi2s_gpios {
+	status = "disabled";
+};
+
+&cdc_sen_mi2s_gpios {
+	status = "okay";
+};
+
+&cdc_pri_mi2s_gpios {
+	status = "okay";
+};
 
 &wcd939x_reset_active {
 	pins = "gpio55";
@@ -97,7 +108,7 @@
 };
 
 &rx_swr_haptics {
-	status = "okay";
+	status = "disabled";
 	swr-slave-supply = <&hap_swr_slave_reg>;
 	qcom,rx_swr_ch_map = <0 0x01 0x01 0 HAPT>;
 	qcom,rx_swr_vi_ch_map = <2 0x02 0x03 1200000 SWRM_RX_TX1>;
@@ -113,7 +124,7 @@
 		compatible = "qcom,qmp-sdca-dmic";
 		sound-name-prefix = "QMP_MIC01";
 		qcom,codec-name = "qmp-dmic.01";
-		qmp-vdd-supply = <&L10B>;
+		qmp-vdd-supply = <&wcd_mb3_reg>;
 		qcom,swr-tx-port-params =
 				<OFFSET1_VAL1 LANE0>, <OFFSET1_VAL2 LANE0>,
 				<OFFSET1_VAL1 LANE0>, <OFFSET1_VAL2 LANE0>,
@@ -126,7 +137,7 @@
 		compatible = "qcom,qmp-sdca-dmic";
 		sound-name-prefix = "QMP_MIC02";
 		qcom,codec-name = "qmp-dmic.02";
-		qmp-vdd-supply = <&L10B>;
+		qmp-vdd-supply = <&wcd_mb3_reg>;
 		qcom,swr-tx-port-params =
 				<OFFSET1_VAL2 LANE0>, <OFFSET1_VAL1 LANE0>,
 				<OFFSET1_VAL2 LANE0>, <OFFSET1_VAL1 LANE0>,
@@ -139,7 +150,7 @@
 		compatible = "qcom,qmp-sdca-dmic";
 		sound-name-prefix = "QMP_MIC03";
 		qcom,codec-name = "qmp-dmic.03";
-		qmp-vdd-supply = <&L10B>;
+		qmp-vdd-supply = <&wcd_mb1_reg>;
 		qcom,swr-tx-port-params =
 				<OFFSET1_VAL3 LANE0>, <OFFSET1_VAL2 LANE0>,
 				<OFFSET1_VAL3 LANE0>, <OFFSET1_VAL2 LANE0>,
@@ -152,7 +163,7 @@
 		compatible = "qcom,qmp-sdca-dmic";
 		sound-name-prefix = "QMP_MIC04";
 		qcom,codec-name = "qmp-dmic.04";
-		qmp-vdd-supply = <&L10B>;
+		qmp-vdd-supply = <&wcd_mb1_reg>;
 		qcom,swr-tx-port-params =
 				<OFFSET1_VAL1 LANE0>, <OFFSET1_VAL2 LANE0>,
 				<OFFSET1_VAL1 LANE0>, <OFFSET1_VAL2 LANE0>,
@@ -163,12 +174,14 @@
 
 &art_snd {
 	qcom,model = "coast-mtp-qmp-snd-card";
-	qcom,wcn-bt = <1>;
-	qcom,wcn-bt-ext = <1>;
-	qcom,quin-mi2s-gpios = <&cdc_quin_mi2s_gpios>;
+	qcom,tert-backend-use-senary;
+	qcom,wcn-bt = <0>;
+	qcom,wcn-bt-ext = <0>;
+	qcom,pri-mi2s-gpios = <&cdc_pri_mi2s_gpios>;
+	qcom,sen-mi2s-gpios = <&cdc_sen_mi2s_gpios>;
 	qcom,msm-mi2s-master = <1>, <1>, <1>, <1>, <1>, <1>, <1>;
 	qcom,mi2s-tdm-is-hw-vote-needed = <1>, <1>, <1>, <1>, <1>, <1>, <1>;
-	qcom,ext-disp-audio-rx = <1>;
+	qcom,ext-disp-audio-rx = <0>;
 	qcom,msm-mbhc-usbc-audio-supported = <0>;
 	qcom,msm-mbhc-hphl-swh = <1>;
 	qcom,msm-mbhc-gnd-swh = <1>;
@@ -188,26 +201,6 @@
 				"swr-haptics", "wcd939x_codec", "qmp-dmic.01", "qmp-dmic.02",
 				"qmp-dmic.03", "qmp-dmic.04", "wsa885x_i2c";
 	qcom,audio-routing =
-		"AMIC1", "Analog Mic1",
-		"AMIC1", "MIC BIAS1",
-		"AMIC2", "Analog Mic2",
-		"AMIC2", "MIC BIAS2",
-		"AMIC3", "Analog Mic3",
-		"AMIC3", "MIC BIAS3",
-		"AMIC4", "Analog Mic4",
-		"AMIC4", "MIC BIAS3",
-		"AMIC5", "Analog Mic5",
-		"AMIC5", "MIC BIAS4",
-		"VA AMIC1", "Analog Mic1",
-		"VA AMIC1", "VA MIC BIAS1",
-		"VA AMIC2", "Analog Mic2",
-		"VA AMIC2", "VA MIC BIAS2",
-		"VA AMIC3", "Analog Mic3",
-		"VA AMIC3", "VA MIC BIAS3",
-		"VA AMIC4", "Analog Mic4",
-		"VA AMIC4", "VA MIC BIAS3",
-		"VA AMIC5", "Analog Mic5",
-		"VA AMIC5", "VA MIC BIAS4",
 		"TX DMIC0", "Digital Mic0",
 		"TX DMIC0", "MIC BIAS1",
 		"TX DMIC1", "Digital Mic1",
@@ -219,7 +212,6 @@
 		"IN1_HPHL", "HPHL_OUT",
 		"IN2_HPHR", "HPHR_OUT",
 		"IN3_EAR", "AUX_OUT",
-		"HAP_IN", "PCM_OUT",
 		"RX_TX DEC0_INP", "TX DEC0 MUX",
 		"RX_TX DEC1_INP", "TX DEC1 MUX",
 		"RX_TX DEC2_INP", "TX DEC2 MUX",

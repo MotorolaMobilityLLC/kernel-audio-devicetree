@@ -10,10 +10,23 @@
 			&va_lpi_i2s0_data0_sleep &va_lpi_i2s0_data1_sleep>;
 };
 
+/*
+ * qcom,lpass-cdc-version mapping:
+ * LPASS_CDC_VERSION_1_0  0x0001
+ * LPASS_CDC_VERSION_1_1  0x0002
+ * LPASS_CDC_VERSION_1_2  0x0003
+ * LPASS_CDC_VERSION_2_0  0x0004
+ * LPASS_CDC_VERSION_2_1  0x0005
+ * LPASS_CDC_VERSION_2_5  0x0006
+ * LPASS_CDC_VERSION_2_6  0x0007
+ * LPASS_CDC_VERSION_2_85 0x0008
+ * LPASS_CDC_VERSION_4_0  0x0009
+ */
 &lpass_cdc {
 	qcom,num-macros = <3>;
 	qcom,rate-gen-base-addr = <0x7EED000>;
 	qcom,rate-gen-size = <0x1000>;
+	qcom,lpass-cdc-version = <9>; /* LPASS_CDC_VERSION_4_0 */
 };
 
 &lpass_clk_rsc {
