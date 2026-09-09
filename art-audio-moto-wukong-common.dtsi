@@ -87,6 +87,7 @@
 		rename-flag = <1>;
 		aw-cali-mode = "none";
 		monitor-mode = "kernel_monitor";
+		sync-load = <1>;
 		status = "okay";
 	};
 	aw882xxacf_spk: aw882xx_smartpa@35 {
@@ -102,6 +103,7 @@
 		rename-flag = <1>;
 		aw-cali-mode = "none";
 		monitor-mode = "kernel_monitor";
+		sync-load = <1>;
 		status = "okay";
 	};
 };
