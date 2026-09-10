@@ -10,6 +10,10 @@
 #include "art-audio-lpass-reg.dtsi"
 #include "wcd.dtsi"
 
+&wcd_rst_gpio {
+	status = "disabled";
+};
+
 &wcd_usbss {
 	status = "disabled";
 };
