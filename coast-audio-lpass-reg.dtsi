@@ -11,14 +11,6 @@
 	status = "ok";
 };
 
-&lpass_cdc {
-	va_top_csr_core_regs = <0x33F00C0 0x33F00C4 0x33F00C8>;
-};
-
-&lpass_clk_mngr {
-	qcom,rx_mclk_mode_muxsel = <0x33A40D8>;
-};
-
 &lpass_clk_rsc {
 	qcom,rx_mclk_mode_muxsel = <0x33A40D8>;
 	qcom,wsa_mclk_mode_muxsel = <0x33A20E0>;
@@ -69,8 +61,8 @@
 
 &swr2 {
 	swrm-io-base = <0x33B0000 0x0>;
-	interrupts = <GIC_SPI 496 IRQ_TYPE_LEVEL_HIGH>,
-		<GIC_SPI 140 IRQ_TYPE_LEVEL_HIGH>;
+	interrupts = <GIC_SPI 722 IRQ_TYPE_LEVEL_HIGH>,
+		<GIC_SPI 520 IRQ_TYPE_LEVEL_HIGH>;
 	qcom,swr-master-version = <0x01070000>;
 	qcom,swr-port-mapping = <1 SWRM_TX1_CH1 0x1>, <1 SWRM_TX1_CH2 0x2>,
 				<1 SWRM_TX1_CH3 0x4>, <1 SWRM_TX1_CH4 0x8>,
@@ -84,7 +76,7 @@
 
 &swr4 {
 	swrm-io-base = <0x031E0000 0x0>;
-	interrupts = <GIC_SPI 363 IRQ_TYPE_LEVEL_HIGH>;
+	interrupts = <GIC_SPI 714 IRQ_TYPE_LEVEL_HIGH>;
 	qcom,swr-num-ports = <8>;
 	clock-names = "lpass_audio_hw_vote";
 	clocks = <&lpass_audio_hw_vote 0>;
@@ -98,7 +90,7 @@
 };
 
 &va_swr_gpios {
-	qcom,chip-wakeup-reg = <0xF175008>;
+	qcom,chip-wakeup-reg = <0xF189008>;
 };
 
 
@@ -106,19 +98,3 @@
 	qcom,num-macros = <3>;
 };
 
-&lpass_clk_rsc {
-	qcom,rx_mclk_mode_muxsel = <0x33A40D8>;
-	qcom,wsa_mclk_mode_muxsel = <0x33A20E0>;
-};
-
-&wsa_macro {
-	status = "disabled";
-};
-
-&wsa2_macro {
-	status = "disabled";
-};
-
-&rx_macro  {
-	qcom,rx_mclk_mode_muxsel = <0x33A40D8>;
-};

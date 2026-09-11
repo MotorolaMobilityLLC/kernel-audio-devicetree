@@ -12,6 +12,7 @@
 #include "lpass-cdc-gpio.dtsi"
 #include "coast-audio-lpass-reg.dtsi"
 #include "wcd.dtsi"
+#include <dt-bindings/gpio/gpio.h>
 
 &cdc_quin_mi2s_gpios {
 	status = "disabled";
@@ -78,7 +79,7 @@
 	qcom,cdc-vdd-mic-bias-voltage = <3296000 3296000>;
 	qcom,cdc-vdd-mic-bias-current = <30000>;
 
-	cdc-vdd-px-supply = <&L7G>;
+	cdc-vdd-px-supply = <&L7B>;
 	qcom,cdc-vdd-px-voltage = <1800000 1800000>;
 	qcom,cdc-vdd-px-current = <15000>;
 	/* 0 for digital crosstalk disabled,
@@ -109,7 +110,6 @@
 
 &rx_swr_haptics {
 	status = "disabled";
-	swr-slave-supply = <&hap_swr_slave_reg>;
 	qcom,rx_swr_ch_map = <0 0x01 0x01 0 HAPT>;
 	qcom,rx_swr_vi_ch_map = <2 0x02 0x03 1200000 SWRM_RX_TX1>;
 };
@@ -124,7 +124,7 @@
 		compatible = "qcom,qmp-sdca-dmic";
 		sound-name-prefix = "QMP_MIC01";
 		qcom,codec-name = "qmp-dmic.01";
-		qmp-vdd-supply = <&wcd_mb3_reg>;
+		qmp-vdd-supply = <&L6B>;
 		qcom,swr-tx-port-params =
 				<OFFSET1_VAL1 LANE0>, <OFFSET1_VAL2 LANE0>,
 				<OFFSET1_VAL1 LANE0>, <OFFSET1_VAL2 LANE0>,
@@ -137,7 +137,7 @@
 		compatible = "qcom,qmp-sdca-dmic";
 		sound-name-prefix = "QMP_MIC02";
 		qcom,codec-name = "qmp-dmic.02";
-		qmp-vdd-supply = <&wcd_mb3_reg>;
+		qmp-vdd-supply = <&L6B>;
 		qcom,swr-tx-port-params =
 				<OFFSET1_VAL2 LANE0>, <OFFSET1_VAL1 LANE0>,
 				<OFFSET1_VAL2 LANE0>, <OFFSET1_VAL1 LANE0>,
@@ -150,7 +150,7 @@
 		compatible = "qcom,qmp-sdca-dmic";
 		sound-name-prefix = "QMP_MIC03";
 		qcom,codec-name = "qmp-dmic.03";
-		qmp-vdd-supply = <&wcd_mb1_reg>;
+		qmp-vdd-supply = <&L6B>;
 		qcom,swr-tx-port-params =
 				<OFFSET1_VAL3 LANE0>, <OFFSET1_VAL2 LANE0>,
 				<OFFSET1_VAL3 LANE0>, <OFFSET1_VAL2 LANE0>,
@@ -163,7 +163,7 @@
 		compatible = "qcom,qmp-sdca-dmic";
 		sound-name-prefix = "QMP_MIC04";
 		qcom,codec-name = "qmp-dmic.04";
-		qmp-vdd-supply = <&wcd_mb1_reg>;
+		qmp-vdd-supply = <&L6B>;
 		qcom,swr-tx-port-params =
 				<OFFSET1_VAL1 LANE0>, <OFFSET1_VAL2 LANE0>,
 				<OFFSET1_VAL1 LANE0>, <OFFSET1_VAL2 LANE0>,
